@@ -1,1 +1,835 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luz da Alma | Terapias Integrativas, Massagens & Mentoria</title>
+  <meta name="description" content="Luz da Alma por Juliana Perez — Massagens terapêuticas, terapia integrativa, mentoria emocional e o e-book A Inteligência das Emoções Silenciadas. Atendimentos em Florianópolis e Online." />
 
+  <!-- Fontes Elegantes do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuração de Cores e Fontes Personalizadas -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FDFBF8',
+              100: '#FAF7F2', // Fundo principal
+              200: '#F0E8DD', // Bege pastel secundário
+              300: '#E4D7C5', // Bordas suaves
+            },
+            earth: {
+              300: '#C4A68D',
+              400: '#A88469', // Marrom dourado / terracota suave
+              500: '#8C6B53',
+              600: '#6E5D52', // Texto secundário quente
+              700: '#5C4332', // Marrom café suave (destaques e botões)
+              800: '#3A2A20', // Texto principal marrom escuro
+              900: '#261B14',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 40px -10px rgba(92, 67, 50, 0.08)',
+            'book': '16px 20px 38px -8px rgba(58, 42, 32, 0.25), -2px 0 6px rgba(255, 255, 255, 0.4)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos finos para animações e acabamentos editoriais */
+    body {
+      background-color: #FAF7F2;
+      color: #3A2A20;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Detalhe sutil de lombada de livro para o mockup do E-book */
+    .book-spine {
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.25) 0%,
+        rgba(58, 42, 32, 0.14) 8%,
+        rgba(255, 255, 255, 0.12) 14%,
+        rgba(0, 0, 0, 0) 25%
+      );
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-earth-300/40 selection:text-earth-800">
+
+  <!-- =========================================================================
+       CONFIGURAÇÃO RÁPIDA DOS SEUS LINKS (EDITE AQUI ANTES DE SUBIR NO GITHUB)
+       ========================================================================= -->
+  <script>
+    const CONFIG_LUZ_DA_ALMA = {
+      // Coloque seu número com DDI (55) + DDD + Número, apenas números:
+      whatsappNumero: "5548999999999",
+      
+      // Link do seu perfil no Instagram:
+      instagramUrl: "https://instagram.com/",
+      instagramArroba: "@luzdaalma.terapias",
+      
+      // Link da página de checkout / venda do seu E-book (Hotmart, Kiwify, Eduzz, etc.):
+      ebookCheckoutUrl: "#ebook-detalhes",
+      
+      // E-mail de contato (opcional):
+      emailContato: "contato@luzdaalma.com.br"
+    };
+  </script>
+
+  <!-- Notificação Flutuante (Substitui alertas padrão do navegador) -->
+  <div id="toast-notification" class="fixed bottom-6 right-6 z-50 hidden max-w-sm rounded-2xl bg-earth-800 px-5 py-4 text-sm text-cream-100 shadow-xl transition-all duration-300">
+    <div class="flex items-start gap-3">
+      <span class="mt-0.5 text-earth-300">✦</span>
+      <div>
+        <p id="toast-title" class="font-medium text-cream-50">Aviso</p>
+        <p id="toast-message" class="mt-0.5 text-xs text-cream-200/90 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       1. CABEÇALHO (NAVBAR)
+       ========================================================================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-cream-100/85 backdrop-blur-md border-b border-cream-300/60">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <!-- Marca / Logo Textual -->
+      <a href="#inicio" class="group flex items-center gap-2.5 focus:outline-none">
+        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-earth-400/40 bg-cream-200/70 text-earth-700 transition-transform duration-500 group-hover:rotate-12">
+          <!-- Ícone Botânico/Sol Minimalista SVG -->
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+          </svg>
+        </span>
+        <div>
+          <span class="block font-serif text-2xl font-semibold tracking-wide text-earth-800 leading-none">Luz da Alma</span>
+          <span class="block text-[10px] uppercase tracking-[0.22em] text-earth-600 mt-0.5">Juliana Perez</span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-normal text-earth-600">
+        <a href="#sobre" class="hover:text-earth-800 transition-colors">Sobre</a>
+        <a href="#massagens" class="hover:text-earth-800 transition-colors">Massagens</a>
+        <a href="#terapia-mentoria" class="hover:text-earth-800 transition-colors">Terapia & Mentoria</a>
+        <a href="#ebook" class="hover:text-earth-800 transition-colors">E-book</a>
+        <a href="#contato" class="hover:text-earth-800 transition-colors">Contato</a>
+      </nav>
+
+      <!-- Botão CTA Navbar + Botão Menu Mobile -->
+      <div class="flex items-center gap-3">
+        <button onclick="abrirWhatsApp('Olá Juliana! Gostaria de agendar um atendimento no espaço Luz da Alma.')"
+          class="hidden sm:inline-flex items-center gap-2 rounded-full bg-earth-700 px-5 py-2.5 text-xs font-medium tracking-wide text-cream-50 transition-all hover:bg-earth-800 hover:shadow-md active:scale-95">
+          Agendar Sessão
+        </button>
+
+        <!-- Botão Hambúrguer Mobile -->
+        <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden rounded-xl p-2.5 text-earth-800 hover:bg-cream-200 transition-colors">
+          <svg id="icon-menu" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Dropdown Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-cream-300/70 bg-cream-100 px-6 py-6 shadow-soft">
+      <nav class="flex flex-col space-y-4 text-base text-earth-700">
+        <a href="#sobre" class="mobile-link py-1 hover:text-earth-900">Sobre</a>
+        <a href="#massagens" class="mobile-link py-1 hover:text-earth-900">Massagens Terapêuticas</a>
+        <a href="#terapia-mentoria" class="mobile-link py-1 hover:text-earth-900">Terapia & Mentoria</a>
+        <a href="#ebook" class="mobile-link py-1 hover:text-earth-900">E-book Exclusivo</a>
+        <a href="#contato" class="mobile-link py-1 hover:text-earth-900">Contato</a>
+        <div class="pt-2">
+          <button onclick="abrirWhatsApp('Olá Juliana! Gostaria de saber mais sobre os atendimentos no Luz da Alma.')"
+            class="w-full rounded-full bg-earth-700 py-3 text-center text-sm font-medium text-cream-50 shadow-sm">
+            Agendar pelo WhatsApp
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. HERO SECTION (APRESENTAÇÃO PRINCIPAL)
+       ========================================================================= -->
+  <section id="inicio" class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden">
+    <!-- Elementos Orgânicos de Fundo -->
+    <div class="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-cream-200/80 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-1/2 -left-28 h-80 w-80 rounded-full bg-earth-300/20 blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-5xl px-6 text-center">
+      <!-- Tag Superior -->
+      <div class="reveal inline-flex items-center gap-2 rounded-full border border-cream-300 bg-cream-50/80 px-4 py-1.5 text-xs font-medium tracking-widest uppercase text-earth-600 mb-8">
+        <span class="h-1.5 w-1.5 rounded-full bg-earth-400"></span>
+        Florianópolis &bull; Atendimentos Presenciais e Online
+      </div>
+
+      <!-- Título Principal -->
+      <h1 class="reveal font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-medium leading-[1.12] text-earth-800 tracking-tight">
+        Reconecte-se com a sua essência e encontre equilíbrio entre <span class="italic font-normal text-earth-500">corpo, mente e emoções</span>.
+      </h1>
+
+      <!-- Subtítulo -->
+      <p class="reveal mx-auto mt-7 max-w-2xl text-base sm:text-lg font-light leading-relaxed text-earth-600">
+        Um refúgio de acolhimento, escuta profunda e cuidado integral conduzido por <strong class="font-medium text-earth-800">Juliana Perez</strong>. Através de massagens terapêuticas, terapia integrativa e mentoria, guio você de volta para a sua própria calma.
+      </p>
+
+      <!-- Botões de Ação -->
+      <div class="reveal mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button onclick="abrirWhatsApp('Olá Juliana! Gostaria de agendar uma sessão no espaço Luz da Alma.')"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-earth-700 px-8 py-4 text-sm font-medium tracking-wide text-cream-50 shadow-soft transition-all hover:bg-earth-800 hover:-translate-y-0.5">
+          <span>Agendar Sessão</span>
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </button>
+
+        <a href="#ebook"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-earth-400/50 bg-cream-50/70 px-8 py-4 text-sm font-medium tracking-wide text-earth-800 transition-all hover:bg-cream-200/70 hover:border-earth-500">
+          <span>Conhecer o E-book</span>
+        </a>
+      </div>
+
+      <!-- Pilares Discretos -->
+      <div class="reveal mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-cream-300/70 pt-10 text-center max-w-3xl mx-auto">
+        <div>
+          <p class="font-serif text-2xl text-earth-700">Cuidado Corporal</p>
+          <p class="mt-1 text-xs text-earth-600">Massoterapia clínica, relaxante e drenagem</p>
+        </div>
+        <div class="sm:border-x sm:border-cream-300/70 sm:px-4">
+          <p class="font-serif text-2xl text-earth-700">Equilíbrio Emocional</p>
+          <p class="mt-1 text-xs text-earth-600">Terapia integrativa, Reiki e ThetaHealing</p>
+        </div>
+        <div>
+          <p class="font-serif text-2xl text-earth-700">Expansão & Clareza</p>
+          <p class="mt-1 text-xs text-earth-600">Mentoria individual e literatura terapêutica</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       3. SEÇÃO SOBRE / ABORDAGEM
+       ========================================================================= -->
+  <section id="sobre" class="py-20 md:py-28 bg-cream-200/45 border-y border-cream-300/50">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        
+        <!-- Composição Visual Editorial (Sem depender de fotos externas) -->
+        <div class="reveal lg:col-span-5">
+          <div class="relative mx-auto max-w-md">
+            <div class="aspect-[4/5] rounded-3xl bg-gradient-to-br from-cream-200 via-cream-100 to-earth-300/30 p-8 sm:p-10 border border-cream-300 shadow-soft flex flex-col justify-between">
+              <div class="flex items-center justify-between text-earth-500">
+                <span class="text-xs uppercase tracking-[0.25em]">Essência</span>
+                <svg class="h-6 w-6 text-earth-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M12 3c-1.5 4-4.5 6.5-8 8 3.5 1.5 6.5 4 8 8 1.5-4 4.5-6.5 8-8-3.5-1.5-6.5-4-8-8z" />
+                </svg>
+              </div>
+
+              <div class="my-auto py-6">
+                <blockquote class="font-serif italic text-2xl sm:text-3xl leading-snug text-earth-800">
+                  “O corpo fala aquilo que a alma muitas vezes silencia. Cuidar de si é um ato de presença e respeito à própria história.”
+                </blockquote>
+                <div class="mt-6 h-px w-12 bg-earth-400/60"></div>
+                <p class="mt-4 text-sm font-medium text-earth-700">Juliana da Silva Perez</p>
+                <p class="text-xs text-earth-600">Terapeuta Integrativa & Massoterapeuta</p>
+              </div>
+
+              <div class="flex items-center gap-3 text-xs text-earth-600 border-t border-cream-300/80 pt-4">
+                <span class="inline-block h-2 w-2 rounded-full bg-earth-400"></span>
+                <span>Espaço Luz da Alma &bull; Córrego Grande, Florianópolis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Texto de Apresentação -->
+        <div class="reveal lg:col-span-7">
+          <span class="text-xs font-medium uppercase tracking-[0.22em] text-earth-500">Sobre o Espaço & Abordagem</span>
+          <h2 class="mt-3 font-serif text-3xl sm:text-4xl md:text-5xl font-medium text-earth-800 leading-tight">
+            Um olhar sensível para a integração entre o toque e a escuta
+          </h2>
+
+          <div class="mt-6 space-y-4 text-base font-light leading-relaxed text-earth-600">
+            <p>
+              O <strong class="font-medium text-earth-800">Luz da Alma</strong> nasceu do desejo de oferecer um espaço seguro, sereno e livre de julgamentos, onde cada pessoa possa desacelerar do ritmo acelerado do dia a dia e reencontrar seu próprio eixo.
+            </p>
+            <p>
+              Conduzido por <strong class="font-medium text-earth-800">Juliana Perez</strong>, o trabalho une técnicas da massoterapia clínica e relaxante às práticas de regulação emocional e harmonização energética — compreendendo que tensões físicas e emoções não elaboradas caminham juntas.
+            </p>
+            <p>
+              Cada atendimento é único e personalizado de acordo com o momento de vida de quem chega: seja para aliviar dores no corpo, silenciar a ansiedade ou construir clareza emocional através de processos contínuos de mentoria.
+            </p>
+          </div>
+
+          <!-- Diferenciais -->
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+            <div class="flex items-start gap-3 rounded-2xl bg-cream-50/80 p-4 border border-cream-300/60">
+              <span class="mt-0.5 text-earth-500">✦</span>
+              <div>
+                <h3 class="text-sm font-medium text-earth-800">Atendimento Individualizado</h3>
+                <p class="mt-1 text-xs text-earth-600 leading-relaxed">Protocolos adaptados às suas necessidades físicas, mentais e emocionais.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 rounded-2xl bg-cream-50/80 p-4 border border-cream-300/60">
+              <span class="mt-0.5 text-earth-500">✦</span>
+              <div>
+                <h3 class="text-sm font-medium text-earth-800">Presencial & Online</h3>
+                <p class="mt-1 text-xs text-earth-600 leading-relaxed">Massagens em Florianópolis e sessões de terapia/mentoria para qualquer lugar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       4. SEÇÃO MASSAGENS TERAPÊUTICAS (3 TIPOS DE MASSAGEM)
+       ========================================================================= -->
+  <section id="massagens" class="py-20 md:py-28">
+    <div class="mx-auto max-w-6xl px-6">
+      <!-- Cabeçalho da Seção -->
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="text-xs font-medium uppercase tracking-[0.22em] text-earth-500">Cuidado Corporal & Bem-Estar</span>
+        <h2 class="mt-3 font-serif text-3xl sm:text-4xl md:text-5xl font-medium text-earth-800">
+          Massagens Terapêuticas
+        </h2>
+        <p class="mt-4 text-sm sm:text-base font-light text-earth-600 leading-relaxed">
+          Técnicas manuais realizadas com presença, óleos selecionados e ambiente acolhedor para restaurar o fluxo vital e dissolver tensões acumuladas.
+        </p>
+      </div>
+
+      <!-- Grid com os 3 Cards de Massagem -->
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- CARD 1: Massagem Relaxante & Aromaterapia -->
+        <article class="reveal group flex flex-col justify-between rounded-3xl border border-cream-300 bg-cream-50/90 p-8 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-earth-400/60">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-cream-200/80 text-earth-700">
+                <!-- Ícone Folha / Aromaterapia -->
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.5-2-8-6.5-8-12 5.5 0 10 3.5 12 8M12 21c4.5-2 8-6.5 8-12-5.5 0-10 3.5-12 8M12 21V9" />
+                </svg>
+              </span>
+              <span class="rounded-full bg-cream-200/70 px-3.5 py-1 text-xs font-medium text-earth-700">
+                60 min
+              </span>
+            </div>
+
+            <h3 class="mt-7 font-serif text-2xl font-semibold text-earth-800 leading-snug">
+              Massagem Relaxante & Aromaterapia
+            </h3>
+
+            <p class="mt-3 text-sm font-light leading-relaxed text-earth-600">
+              Manobras suaves, contínuas e envolventes associadas a óleos essenciais terapêuticos. Acalma o sistema nervoso, reduz os níveis de estresse e ansiedade e promove um estado profundo de descanso físico e mental.
+            </p>
+
+            <ul class="mt-5 space-y-2 border-t border-cream-300/70 pt-4 text-xs text-earth-600">
+              <li class="flex items-center gap-2"><span class="text-earth-400">•</span> Alívio imediato do estresse e fadiga mental</li>
+              <li class="flex items-center gap-2"><span class="text-earth-400">•</span> Sinergia personalizada de óleos essenciais</li>
+              <li class="flex items-center gap-2"><span class="text-earth-400">•</span> Melhora na qualidade do sono</li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-2">
+            <button onclick="abrirWhatsApp('Olá Juliana! Gostaria de agendar uma sessão de *Massagem Relaxante & Aromaterapia*.')"
+              class="w-full rounded-full border border-earth-700/30 bg-cream-100 py-3 px-5 text-xs font-medium tracking-wide text-earth-800 transition-all group-hover:bg-earth-700 group-hover:text-cream-50">
+              Agendar pelo WhatsApp
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 2: Massagem Terapêutica & Deep Tissue -->
+        <article class="reveal group flex flex-col justify-between rounded-3xl border border-cream-300 bg-cream-50/90 p-8 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-earth-400/60">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-cream-200/80 text-earth-700">
+                <!-- Ícone Mãos / Terapia Muscular -->
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+              </span>
+              <span class="rounded-full bg-cream-200/70 px-3.5 py-1 text-xs font-medium text-earth-700">
+                60 min
+              </span>
+            </div>
+
+            <h3 class="mt-7 font-serif text-2xl font-semibold text-earth-800 leading-snug">
+              Massagem Terapêutica & Deep Tissue
+            </h3>
+
+            <p class="mt-3 text-sm font-light leading-relaxed text-earth-600">
+              Abordagem focada nas camadas musculares mais profundas e pontos de tensão crônica. Ideal para dissolver contraturas, promover liberação miofascial, restaurar a mobilidade e aliviar dores nas costas, pescoço e ombros.
+            </p>
+
+            <ul class="mt-5 space-y-2 border-t border-cream-300/70 pt-4 text-xs text-earth-600">
+              <li class="flex items-center gap-2"><span class="text-earth-400">•</span> Desativação de pontos-gatilho e nós musculares</li>
+              <li class="flex items-center gap-2"><span class="text-earth-400">•</span> Liberação miofascial e alívio de dores</li>
+              <li class="flex items-center gap-2"><span class="text-earth-400">•</span> Recuperação física e postural</li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-2">
+            <button onclick="abrirWhatsApp('Olá Juliana! Gostaria de agendar uma sessão de *Massagem Terapêutica & Deep Tissue*.')"
+              class="w-full rounded-full border border-earth-700/30 bg-cream-100 py-3 px-5 text-xs font-medium tracking-wide text-earth-800 transition-all group-hover:bg-earth-700 group-hover:text-cream-50">
+              Agendar pelo WhatsApp
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 3: Drenagem Linfática -->
+        <article class="reveal group flex flex-col justify-between rounded-3xl border border-cream-300 bg-cream-50/90 p-8 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-earth-400/60">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-cream-200/80 text-earth-700">
+                <!-- Ícone Ondas / Fluxo -->
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 15c2.5-2 5-2 7.5 0s5 2 7.5 0 3-1 3-1M3 10c2.5-2 5-2 7.5 0s5 2 7.5 0 3-1 3-1" />
+                </svg>
+              </span>
+              <span class="rounded-full bg-cream-200/70 px-3.5 py-1 text-xs font-medium text-earth-700">
+                60 min
+              </span>
+            </div>
+
+            <h3 class="mt-7 font-serif text-2xl font-semibold text-earth-800 leading-snug">
+              Drenagem Linfática
+            </h3>
+
+            <p class="mt-3 text-sm font-light leading-relaxed text-earth-600">
+              Técnica delicada, rítmica e precisa que estimula o sistema linfático a eliminar toxinas e excesso de líquidos retidos. Proporciona sensação imediata de leveza corporal, melhora a circulação e fortalece a imunidade.
+            </p>
+
+            <ul class="mt-5 space-y-2 border-t border-cream-300/70 pt-4 text-xs text-earth-600">
+              <li class="flex items-center gap-2"><span class="text-earth-400">•</span> Redução de inchaço e retenção hídrica</li>
+              <li class="flex items-center gap-2"><span class="text-earth-400">•</span> Estímulo circulatório e desintoxicação</li>
+              <li class="flex items-center gap-2"><span class="text-earth-400">•</span> Sensação de leveza e bem-estar sistêmico</li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-2">
+            <button onclick="abrirWhatsApp('Olá Juliana! Gostaria de agendar uma sessão de *Drenagem Linfática*.')"
+              class="w-full rounded-full border border-earth-700/30 bg-cream-100 py-3 px-5 text-xs font-medium tracking-wide text-earth-800 transition-all group-hover:bg-earth-700 group-hover:text-cream-50">
+              Agendar pelo WhatsApp
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5. SEÇÃO TERAPIA INTEGRATIVA & MENTORIA INDIVIDUAL
+       ========================================================================= -->
+  <section id="terapia-mentoria" class="py-20 md:py-28 bg-cream-200/50 border-y border-cream-300/60">
+    <div class="mx-auto max-w-6xl px-6">
+      <!-- Cabeçalho -->
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="text-xs font-medium uppercase tracking-[0.22em] text-earth-500">Jornada Interior</span>
+        <h2 class="mt-3 font-serif text-3xl sm:text-4xl md:text-5xl font-medium text-earth-800">
+          Terapia & Mentoria
+        </h2>
+        <p class="mt-4 text-sm sm:text-base font-light text-earth-600 leading-relaxed">
+          Processos profundos de autoconhecimento, regulação emocional e alinhamento energético para transformar padrões e viver com mais leveza.
+        </p>
+      </div>
+
+      <!-- Duas Colunas Principais -->
+      <div class="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- BLOCO 1: Sessão de Terapia Integrativa -->
+        <div class="reveal flex flex-col justify-between rounded-3xl border border-cream-300 bg-cream-50 p-8 sm:p-10 shadow-soft">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full bg-cream-200/80 px-3.5 py-1 text-xs font-medium text-earth-700">
+              <span>Sessão Avulsa</span>
+              <span>&bull;</span>
+              <span>Presencial ou Online</span>
+            </div>
+
+            <h3 class="mt-6 font-serif text-3xl font-semibold text-earth-800">
+              Sessão de Terapia Integrativa
+            </h3>
+
+            <p class="mt-4 text-sm sm:text-base font-light leading-relaxed text-earth-600">
+              Um encontro individual dedicado à acolhida emocional, liberação de bloqueios energéticos e reequilíbrio interior. Integramos escuta terapêutica sensível, <strong class="font-medium text-earth-800">Reiki</strong>, <strong class="font-medium text-earth-800">ThetaHealing</strong> e ferramentas de regulação do sistema nervoso.
+            </p>
+
+            <div class="mt-6 space-y-3 border-t border-cream-300/70 pt-6 text-sm text-earth-600">
+              <div class="flex items-start gap-3">
+                <span class="mt-1 text-earth-500">✦</span>
+                <span>Acolhimento seguro para momentos de sobrecarga, ansiedade ou transição.</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mt-1 text-earth-500">✦</span>
+                <span>Ressignificação de crenças limitantes e harmonização dos centros energéticos.</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mt-1 text-earth-500">✦</span>
+                <span>Atendimento disponível no espaço em Florianópolis ou por videochamada.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-4">
+            <button onclick="abrirWhatsApp('Olá Juliana! Gostaria de agendar uma *Sessão de Terapia Integrativa*.')"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-earth-700 px-7 py-3.5 text-xs font-medium tracking-wide text-cream-50 transition-all hover:bg-earth-800">
+              <span>Agendar Sessão de Terapia</span>
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- BLOCO 2: Mentoria Individual -->
+        <div class="reveal flex flex-col justify-between rounded-3xl border border-earth-400/50 bg-gradient-to-b from-cream-50 to-cream-200/60 p-8 sm:p-10 shadow-soft relative overflow-hidden">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full bg-earth-700 px-3.5 py-1 text-xs font-medium text-cream-50">
+              <span>Acompanhamento Estruturado</span>
+              <span>&bull;</span>
+              <span>Presencial ou Online</span>
+            </div>
+
+            <h3 class="mt-6 font-serif text-3xl font-semibold text-earth-800">
+              Mentoria Individual Luz da Alma
+            </h3>
+
+            <p class="mt-4 text-sm sm:text-base font-light leading-relaxed text-earth-600">
+              Uma jornada guiada em múltiplos encontros para quem deseja ir além do alívio pontual e construir uma transformação consistente. Desenvolvemos inteligência emocional, autoconhecimento profundo e clareza de propósito.
+            </p>
+
+            <div class="mt-6 space-y-3 border-t border-cream-300/80 pt-6 text-sm text-earth-600">
+              <div class="flex items-start gap-3">
+                <span class="mt-1 text-earth-500">✦</span>
+                <span>Mapeamento de padrões emocionais repetitivos e autocobrança.</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mt-1 text-earth-500">✦</span>
+                <span>Práticas personalizadas entre sessões para sustentar novos hábitos emocionais.</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mt-1 text-earth-500">✦</span>
+                <span>Direcionamento acolhedor e estratégico para decisões alinhadas à sua essência.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-4">
+            <button onclick="abrirWhatsApp('Olá Juliana! Gostaria de receber mais informações sobre a *Mentoria Individual Luz da Alma*.')"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-earth-800 px-7 py-3.5 text-xs font-medium tracking-wide text-cream-50 transition-all hover:bg-earth-900">
+              <span>Aplicar para a Mentoria</span>
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       6. SEÇÃO DESTAQUE: E-BOOK "A INTELIGÊNCIA DAS EMOÇÕES SILENCIADAS"
+       ========================================================================= -->
+  <section id="ebook" class="py-20 md:py-28">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="reveal rounded-[2rem] border border-cream-300 bg-gradient-to-br from-cream-50 via-cream-100 to-cream-200/80 p-8 sm:p-12 lg:p-16 shadow-soft">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Mockup Estilizado da Capa do E-book em CSS -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-64 sm:w-72 aspect-[3/4.3] rounded-r-2xl rounded-l-md bg-gradient-to-b from-[#EDE2D3] via-[#DFCBB3] to-[#C8AC8E] shadow-book border border-earth-400/30 p-7 sm:p-8 flex flex-col justify-between text-center select-none transition-transform duration-500 hover:scale-[1.02]">
+              <!-- Efeito Lombada -->
+              <div class="book-spine pointer-events-none absolute inset-0 rounded-r-2xl rounded-l-md"></div>
+
+              <!-- Moldura Interna Dourada/Marrom -->
+              <div class="relative z-10 h-full w-full border border-earth-700/25 rounded-lg p-5 flex flex-col justify-between">
+                <div>
+                  <span class="block text-[9px] uppercase tracking-[0.28em] text-earth-700/80">Leitura Terapêutica</span>
+                  <div class="mx-auto mt-3 h-px w-8 bg-earth-700/40"></div>
+                </div>
+
+                <div class="my-auto">
+                  <p class="font-serif italic text-sm text-earth-700">A Inteligência das</p>
+                  <h3 class="mt-1 font-serif text-2xl sm:text-[27px] font-semibold leading-[1.15] text-earth-900">
+                    Emoções Silenciadas
+                  </h3>
+                  <p class="mt-3 text-[11px] font-light leading-relaxed text-earth-700/90">
+                    Um guia sensível para escutar, acolher e transformar o que você guardou em silêncio
+                  </p>
+                </div>
+
+                <div>
+                  <!-- Símbolo Minimalista -->
+                  <svg class="mx-auto h-5 w-5 text-earth-700/70 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <circle cx="12" cy="12" r="3.5" />
+                    <path d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M3 12h2M19 12h2" stroke-linecap="round" />
+                  </svg>
+                  <span class="block font-serif text-xs tracking-widest uppercase text-earth-800">Luz da Alma</span>
+                  <span class="block text-[9px] text-earth-700/80 mt-0.5">Juliana Perez</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conteúdo Editorial & Benefícios -->
+          <div class="lg:col-span-7">
+            <span class="inline-flex items-center gap-2 rounded-full bg-cream-200 px-3.5 py-1 text-xs font-medium uppercase tracking-[0.2em] text-earth-700">
+              E-book Digital &bull; Acesso Imediato
+            </span>
+
+            <h2 class="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-medium text-earth-800 leading-tight">
+              A Inteligência das Emoções Silenciadas
+            </h2>
+
+            <p class="mt-5 text-base font-light leading-relaxed text-earth-600">
+              Quantas vezes você engoliu o choro, minimizou uma dor ou seguiu no piloto automático para dar conta de tudo? As emoções que não encontram espaço para serem sentidas não desaparecem — elas se transformam em cansaço, ansiedade e tensão no corpo.
+            </p>
+
+            <p class="mt-3 text-base font-light leading-relaxed text-earth-600">
+              Neste livro digital, <strong class="font-medium text-earth-800">Juliana Perez</strong> conduz você por uma leitura acolhedora e prática para compreender a linguagem oculta dos seus sentimentos e transformar o silêncio interno em autoconhecimento.
+            </p>
+
+            <!-- O que você vai aprender -->
+            <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-earth-700">
+              <div class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-earth-500">✓</span>
+                <span>Identificar sinais físicos de emoções reprimidas</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-earth-500">✓</span>
+                <span>Sair do ciclo de autocobrança e exaustão</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-earth-500">✓</span>
+                <span>Exercícios práticos de autorregulação diária</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-earth-500">✓</span>
+                <span>Desenvolver escuta gentil e limites saudáveis</span>
+              </div>
+            </div>
+
+            <!-- Botões de Ação do E-book -->
+            <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <button onclick="acessarEbook()"
+                class="inline-flex items-center justify-center gap-2.5 rounded-full bg-earth-700 px-8 py-4 text-sm font-medium tracking-wide text-cream-50 shadow-soft transition-all hover:bg-earth-800 hover:-translate-y-0.5">
+                <span>Adquirir E-book Agora</span>
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+
+              <button onclick="abrirWhatsApp('Olá Juliana! Tenho interesse no e-book *A Inteligência das Emoções Silenciadas* e gostaria de saber como adquirir.')"
+                class="inline-flex items-center justify-center rounded-full border border-earth-400/50 bg-cream-50 px-6 py-4 text-xs font-medium text-earth-700 transition-colors hover:bg-cream-200/70">
+                Tirar dúvidas no WhatsApp
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       7. CONTATO & RODAPÉ
+       ========================================================================= -->
+  <section id="contato" class="py-20 md:py-24 bg-cream-200/60 border-t border-cream-300/70">
+    <div class="mx-auto max-w-4xl px-6 text-center">
+      <span class="text-xs font-medium uppercase tracking-[0.22em] text-earth-500">Agendamentos & Contato</span>
+      <h2 class="mt-3 font-serif text-3xl sm:text-4xl md:text-5xl font-medium text-earth-800">
+        Pronta para iniciar o seu momento de cuidado?
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-sm sm:text-base font-light leading-relaxed text-earth-600">
+        Entre em contato pelo WhatsApp para verificar horários disponíveis em Florianópolis ou agendar seu atendimento online. Será uma alegria receber você.
+      </p>
+
+      <!-- Cartões de Informação de Contato -->
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-5 text-left">
+        <!-- Localização -->
+        <div class="rounded-2xl border border-cream-300 bg-cream-50/90 p-6">
+          <span class="text-xs uppercase tracking-widest text-earth-500">Atendimento</span>
+          <p class="mt-2 font-serif text-xl font-medium text-earth-800">Florianópolis - SC</p>
+          <p class="mt-1 text-xs text-earth-600 leading-relaxed">Presencial (Córrego Grande) e Online para todo o Brasil e exterior.</p>
+        </div>
+
+        <!-- WhatsApp -->
+        <div class="rounded-2xl border border-cream-300 bg-cream-50/90 p-6">
+          <span class="text-xs uppercase tracking-widest text-earth-500">WhatsApp</span>
+          <p class="mt-2 font-serif text-xl font-medium text-earth-800">Agendamento Direto</p>
+          <button onclick="abrirWhatsApp('Olá Juliana! Vim pelo site Luz da Alma e gostaria de agendar um horário.')"
+            class="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-earth-700 underline decoration-earth-400 underline-offset-4 hover:text-earth-900">
+            Iniciar conversa agora &rarr;
+          </button>
+        </div>
+
+        <!-- Instagram -->
+        <div class="rounded-2xl border border-cream-300 bg-cream-50/90 p-6">
+          <span class="text-xs uppercase tracking-widest text-earth-500">Comunidade</span>
+          <p class="mt-2 font-serif text-xl font-medium text-earth-800">Instagram</p>
+          <a id="link-instagram" href="https://instagram.com/" target="_blank" rel="noopener noreferrer"
+            class="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-earth-700 underline decoration-earth-400 underline-offset-4 hover:text-earth-900">
+            <span id="texto-instagram">@luzdaalma.terapias</span> &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Botão Principal de WhatsApp -->
+      <div class="mt-10">
+        <button onclick="abrirWhatsApp('Olá Juliana! Gostaria de agendar um atendimento no espaço Luz da Alma.')"
+          class="inline-flex items-center justify-center gap-3 rounded-full bg-earth-700 px-9 py-4 text-sm font-medium tracking-wide text-cream-50 shadow-soft transition-all hover:bg-earth-800 hover:-translate-y-0.5">
+          <!-- Ícone WhatsApp SVG -->
+          <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.182-1.359a9.927 9.927 0 004.849 1.262h.004c5.515 0 9.968-4.453 9.968-9.969A9.935 9.935 0 0019.08 4.91 9.908 9.908 0 0012.031 2zm5.822 14.274c-.246.693-1.428 1.326-1.986 1.409-.513.076-1.161.108-1.874-.118-.434-.138-.991-.322-1.703-.63-2.996-1.294-4.953-4.311-5.103-4.511-.15-.2-1.219-1.622-1.219-3.094 0-1.472.771-2.196 1.045-2.496.274-.3.598-.375.797-.375.2 0 .399.002.573.01.184.009.43-.07.673.514.249.6.847 2.071.922 2.221.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.777 1.282 1.668 2.076 1.146 1.022 2.112 1.339 2.412 1.489.3.15.475.125.65-.075.175-.2.748-.874.948-1.174.2-.3.399-.25.673-.15.274.1 1.745.824 2.044.974.3.15.499.225.574.35.074.125.074.724-.172 1.417z" />
+          </svg>
+          <span>Falar com Juliana no WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé Minimalista -->
+  <footer class="bg-cream-100 border-t border-cream-300/70 py-10">
+    <div class="mx-auto max-w-6xl px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-earth-600">
+      <div class="flex items-center gap-2">
+        <span class="font-serif text-base font-semibold text-earth-800">Luz da Alma</span>
+        <span>&bull;</span>
+        <span>Juliana Perez</span>
+      </div>
+
+      <p>&copy; 2026 Luz da Alma — Todos os direitos reservados.</p>
+
+      <a href="#inicio" class="text-earth-700 hover:text-earth-900 transition-colors">
+        Voltar ao topo &uarr;
+      </a>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       SCRIPTS DE INTERATIVIDADE
+       ========================================================================= -->
+  <script>
+    // Inicializa links configurados no topo do arquivo
+    document.addEventListener('DOMContentLoaded', () => {
+      const instaLink = document.getElementById('link-instagram');
+      const instaText = document.getElementById('texto-instagram');
+      if (instaLink && CONFIG_LUZ_DA_ALMA.instagramUrl) {
+        instaLink.href = CONFIG_LUZ_DA_ALMA.instagramUrl;
+      }
+      if (instaText && CONFIG_LUZ_DA_ALMA.instagramArroba) {
+        instaText.textContent = CONFIG_LUZ_DA_ALMA.instagramArroba;
+      }
+
+      // Observador de rolagem para revelar elementos suavemente
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    });
+
+    // Controle do Menu Mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconMenu = document.getElementById('icon-menu');
+    const iconClose = document.getElementById('icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      iconMenu.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+    });
+
+    // Fecha menu mobile ao clicar em qualquer link
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconMenu.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Função de notificação elegante (substitui alert)
+    let toastTimeout;
+    function mostrarAviso(titulo, mensagem) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-title').textContent = titulo;
+      document.getElementById('toast-message').textContent = mensagem;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 5500);
+    }
+
+    // Abre o WhatsApp com mensagem personalizada
+    function abrirWhatsApp(mensagem) {
+      const numeroLimpo = CONFIG_LUZ_DA_ALMA.whatsappNumero.replace(/\D/g, '');
+      if (numeroLimpo === '5548999999999') {
+        mostrarAviso(
+          'Configure seu número de WhatsApp',
+          'Edite a variável whatsappNumero no topo do arquivo index.html antes de publicar no GitHub Pages.'
+        );
+      }
+      const url = `https://wa.me/${numeroLimpo}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Direciona para a página de compra do E-book
+    function acessarEbook() {
+      const url = CONFIG_LUZ_DA_ALMA.ebookCheckoutUrl;
+      if (!url || url === '#ebook-detalhes') {
+        mostrarAviso(
+          'Link do E-book pronto para configurar',
+          'Substitua ebookCheckoutUrl no topo do código pelo link da sua plataforma (Hotmart, Kiwify, etc.) ou redirecionaremos para o WhatsApp.'
+        );
+        abrirWhatsApp('Olá Juliana! Gostaria de adquirir o e-book *A Inteligência das Emoções Silenciadas*.');
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  </script>
+</body>
+</html>
