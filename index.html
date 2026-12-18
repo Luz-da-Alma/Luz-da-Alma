@@ -1,159 +1,417 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luz da Alma — Consciência, Regulação e Autonomia</title>
-  <meta name="description" content="Luz da Alma por Juliana Perez. Terapia integrativa, mentoria, massoterapia e biblioteca em Lagoa da Conceição, Florianópolis (SC), e online." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luz da Alma — Juliana Perez</title>
   <style>
-    :root {
-      --bg: #FAF6F1;
-      --bg-alt: #F3ECE3;
-      --card: #FFFFFF;
-      --text: #3E332C;
-      --text-soft: #6E5F55;
-      --brown: #8B6F5C;
-      --brown-dark: #5F4A3C;
-      --pastel: #E8DDD0;
-      --accent: #C7B29E;
-      --radius: 14px;
-      --shadow: 0 10px 30px rgba(62, 51, 44, 0.06);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: #FAF6F1;
+      color: #3E332C;
       line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fontes sem serifa para textos corridos e menus */
+    body, p, li, a, .label, .meta, .note {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     }
 
     h1, h2, h3, .logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 500;
-      color: var(--brown-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: normal;
+      color: #5F4A3C;
     }
 
-    a { color: inherit; text-decoration: none; }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-    /* HEADER */
+    /* TOPO E MENU */
     header {
+      background-color: #FAF6F1;
+      border-bottom: 1px solid #E8DDD0;
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(250, 246, 241, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--pastel);
+      z-index: 10;
     }
-    .nav-container {
-      max-width: 1120px;
+
+    .nav {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 18px 24px;
+      padding: 18px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 12px;
     }
-    .logo {
-      font-size: 1.7rem;
-      letter-spacing: 0.04em;
-    }
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-      font-size: 0.9rem;
-      color: var(--text-soft);
-    }
-    nav a:hover { color: var(--brown-dark); }
 
-    /* LAYOUT */
+    .logo {
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 14px;
+      color: #6E5F55;
+    }
+
+    .menu a:hover {
+      color: #5F4A3C;
+    }
+
+    /* SEÇÕES */
     section {
-      padding: 80px 24px;
+      padding: 72px 20px;
     }
-    section.alt {
-      background-color: var(--bg-alt);
+
+    .alt {
+      background-color: #F3ECE3;
     }
+
     .container {
-      max-width: 1060px;
+      max-width: 1040px;
       margin: 0 auto;
     }
-    .section-label {
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      font-size: 0.72rem;
-      color: var(--brown);
-      font-weight: 600;
-      margin-bottom: 8px;
+
+    .label {
       display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #8B6F5C;
+      font-weight: bold;
+      margin-bottom: 10px;
     }
-    .section-title {
-      font-size: clamp(2rem, 3.6vw, 2.8rem);
-      margin-bottom: 16px;
-      line-height: 1.15;
+
+    h1 {
+      font-size: 42px;
+      line-height: 1.2;
+      margin: 12px auto 20px;
+      max-width: 760px;
     }
-    .section-intro {
+
+    h2 {
+      font-size: 32px;
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+
+    h3 {
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+
+    .intro {
+      color: #6E5F55;
       max-width: 720px;
-      color: var(--text-soft);
-      font-size: 1rem;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
+      font-size: 16px;
     }
 
     /* HERO */
     .hero {
-      padding: 100px 24px 84px;
       text-align: center;
-    }
-    .hero h1 {
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
-      max-width: 780px;
-      margin: 12px auto 20px;
-      line-height: 1.12;
-    }
-    .hero p {
-      max-width: 620px;
-      margin: 0 auto 32px;
-      color: var(--text-soft);
-      font-size: 1.05rem;
-    }
-    .btn {
-      display: inline-block;
-      background: var(--brown-dark);
-      color: #fff;
-      padding: 14px 28px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .btn:hover {
-      background: var(--brown);
-      transform: translateY(-1px);
-    }
-    .btn-outline {
-      background: transparent;
-      color: var(--brown-dark);
-      border: 1px solid var(--brown);
-      margin-left: 10px;
-    }
-    .btn-outline:hover {
-      background: var(--pastel);
-      color: var(--brown-dark);
+      padding: 90px 20px;
     }
 
-    /* GRIDS & CARDS */
-    .grid-3 {
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 30px;
+      color: #6E5F55;
+      font-size: 17px;
+    }
+
+    /* BOTÕES */
+    .btn {
+      display: inline-block;
+      background-color: #5F4A3C;
+      color: #FFFFFF;
+      padding: 13px 26px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 6px;
+    }
+
+    .btn:hover {
+      background-color: #8B6F5C;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #5F4A3C;
+      border: 1px solid #8B6F5C;
+    }
+
+    .btn-outline:hover {
+      background-color: #E8DDD0;
+    }
+
+    /* GRADE E CARTÕES */
+    .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
-      margin-top: 24px;
+      gap: 22px;
+      margin-top: 28px;
     }
-    .grid-2 {
+
+    .card {
+      background-color: #FFFFFF;
+      border: 1px solid #E8DDD0;
+      border-radius: 12px;
+      padding: 28px 24px;
+    }
+
+    .card p {
+      color: #6E5F55;
+      font-size: 15px;
+    }
+
+    .card ul {
+      margin: 12px 0 0 18px;
+      color: #6E5F55;
+      font-size: 14px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #8B6F5C;
+    }
+
+    .note {
+      margin-top: 24px;
+      padding: 18px 20px;
+      background-color: #FFFFFF;
+      border-left: 4px solid #C7B29E;
+      color: #6E5F55;
+      font-size: 14px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* RODAPÉ */
+    footer {
+      background-color: #5F4A3C;
+      color: #F3ECE3;
+      text-align: center;
+      padding: 44px 20px;
+      font-size: 14px;
+    }
+
+    footer p {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      max-width: 720px;
+      margin: 16px auto 0;
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 32px; }
+      h2 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <div class="nav">
+      <a href="#topo" class="logo">Luz da Alma</a>
+      <nav class="menu">
+        <a href="#sobre">Sobre mim</a>
+        <a href="#abordagem">Minha Abordagem</a>
+        <a href="#terapia">Terapia &amp; Mentoria</a>
+        <a href="#massoterapia">Massoterapia</a>
+        <a href="#biblioteca">Biblioteca</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+
+    <!-- INÍCIO -->
+    <section class="hero">
+      <div class="container">
+        <span class="label">Luz da Alma • Juliana Perez</span>
+        <h1>Consciência emocional, regulação e autonomia para escolhas mais lúcidas</h1>
+        <p>Um espaço de escuta estruturada, reconhecimento de padrões e cuidado corporal em Lagoa da Conceição, Florianópolis (SC), e online.</p>
+        <a href="https://wa.me/5548999999999?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Luz%20da%20Alma%20e%20gostaria%20de%20saber%20mais." target="_blank" class="btn">Agendar pelo WhatsApp</a>
+        <a href="#abordagem" class="btn btn-outline">Conhecer a abordagem</a>
+      </div>
+    </section>
+
+    <!-- SOBRE MIM -->
+    <section id="sobre" class="alt">
+      <div class="container">
+        <span class="label">Sobre mim</span>
+        <h2>“O corpo fala aquilo que a alma silencia. Cuidar de si é um ato de presença e respeito à própria história.”</h2>
+        <p class="intro">O <strong>Luz da Alma</strong> nasceu do desejo de oferecer um espaço seguro, sereno e livre de julgamentos, onde você possa desacelerar do ritmo acelerado do dia a dia e reencontrar seu próprio eixo.</p>
+        <p class="intro">Conduzido por mim e por minha equipe, o trabalho une técnicas de massoterapia clínica e relaxante às práticas de regulação emocional e harmonização energética — compreendendo que tensões físicas e emoções não elaboradas caminham juntas.</p>
+        <p class="intro">Cada atendimento é único e personalizado de acordo com o momento de vida de quem chega: seja para aliviar dores no corpo, lidar com a ansiedade ou construir clareza emocional através de processos contínuos de mentoria.</p>
+      </div>
+    </section>
+
+    <!-- MINHA ABORDAGEM -->
+    <section id="abordagem">
+      <div class="container">
+        <span class="label">Minha Abordagem</span>
+        <h2>Consciência • Regulação • Autonomia</h2>
+        <p class="intro">Cada acompanhamento parte de três movimentos complementares que dão direção ao processo e transformam percepção em prática.</p>
+
+        <div class="grid">
+          <div class="card">
+            <span class="label">01. Consciência</span>
+            <h3>Perceber</h3>
+            <p>Reconhecer emoções, pensamentos, crenças, padrões e comportamentos que se repetem nas suas relações e decisões.</p>
+          </div>
+          <div class="card">
+            <span class="label">02. Regulação</span>
+            <h3>Sustentar</h3>
+            <p>Desenvolver recursos internos para reconhecer e atravessar as próprias experiências emocionais com mais presença.</p>
+          </div>
+          <div class="card">
+            <span class="label">03. Autonomia</span>
+            <h3>Escolher</h3>
+            <p>Construir novas possibilidades de resposta, limites mais claros e escolhas consistentes no dia a dia.</p>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>Recursos complementares:</strong> Quando faz sentido para o contexto e com o seu consentimento, práticas como Reiki e ThetaHealing podem entrar como apoio complementar — nunca como protagonistas ou substitutas da responsabilidade própria.
+        </div>
+      </div>
+    </section>
+
+    <!-- TERAPIA & MENTORIA -->
+    <section id="terapia" class="alt">
+      <div class="container">
+        <span class="label">Atuação Principal</span>
+        <h2>Terapia &amp; Mentoria</h2>
+        <p class="intro">O eixo central do Luz da Alma é o acompanhamento voltado à consciência emocional, ao reconhecimento de padrões e ao desenvolvimento de autonomia.</p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Sessão de Terapia</h3>
+            <p>Espaço individual e estruturado para investigar situações recorrentes, compreender reações automáticas e ampliar sua leitura sobre si mesmo.</p>
+            <ul>
+              <li>Identificação de padrões emocionais</li>
+              <li>Reconhecimento de crenças e condicionamentos</li>
+              <li>Consciência das próprias reações</li>
+              <li>Desenvolvimento de recursos de autorregulação</li>
+            </ul>
+            <span class="meta">Online ou presencial em Lagoa da Conceição</span>
+          </div>
+
+          <div class="card">
+            <h3>Mentoria Individual</h3>
+            <p>Acompanhamento direcionado para quem busca clareza de direção, organização de decisões e sustentação de mudanças práticas.</p>
+            <ul>
+              <li>Mapeamento de prioridades e limites</li>
+              <li>Construção de escolhas mais conscientes</li>
+              <li>Acompanhamento contínuo de plano de ação</li>
+              <li>Ferramentas práticas entre encontros</li>
+            </ul>
+            <span class="meta">Formato personalizado • Online</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MASSOTERAPIA -->
+    <section id="massoterapia">
+      <div class="container">
+        <span class="label">Cuidado Corporal</span>
+        <h2>Massoterapia</h2>
+        <p class="intro">Uma dimensão complementar do nosso trabalho, voltada ao conforto físico, à percepção somática e ao alívio de sobrecarga muscular.</p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Massagem Relaxante</h3>
+            <p>Toque suave e contínuo voltado ao conforto físico, sensação de bem-estar e alívio da sensação de fadiga acumulada.</p>
+            <span class="meta">60 ou 90 min • Sob agendamento</span>
+          </div>
+          <div class="card">
+            <h3>Massagem Terapêutica</h3>
+            <p>Trabalho manual focado em áreas de maior desconforto muscular, adaptado às necessidades e limites de cada corpo.</p>
+            <span class="meta">60 ou 90 min • Sob agendamento</span>
+          </div>
+          <div class="card">
+            <h3>Cuidado Integrativo</h3>
+            <p>Sessão que combina técnicas manuais e recursos sensoriais, como aromaterapia, para favorecer presença e conforto corporal.</p>
+            <span class="meta">60 ou 90 min • Sob agendamento</span>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>Local de atendimento:</strong> Os atendimentos presenciais acontecem em <strong>Lagoa da Conceição, Florianópolis (SC)</strong>, exclusivamente <strong>sob agendamento prévio</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- BIBLIOTECA -->
+    <section id="biblioteca" class="alt">
+      <div class="container">
+        <span class="label">Biblioteca</span>
+        <h2>Educação e desenvolvimento pessoal</h2>
+        <div class="grid">
+          <div class="card">
+            <span class="label">E-book</span>
+            <h3>A Inteligência das Emoções Silenciadas</h3>
+            <p>Uma leitura prática e reflexiva para quem deseja observar o que sente, reconhecer padrões silenciosos e desenvolver uma relação mais consciente com as próprias emoções.</p>
+            <br>
+            <!-- TROQUE O LINK ABAIXO PELO SEU LINK DA HOTMART -->
+            <a href="https://hotmart.com/" target="_blank" class="btn">Acessar o e-book</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <div class="container" style="text-align: center;">
+        <span class="label">Contato</span>
+        <h2>Vamos conversar?</h2>
+        <p class="intro" style="margin: 0 auto 24px;">Entre em contato pelo WhatsApp para consultar disponibilidade de horários (online ou presencial em Lagoa da Conceição, Florianópolis, sob agendamento).</p>
+        <!-- TROQUE 5548999999999 PELO SEU NÚMERO E seuinstagram PELO SEU @ -->
+        <a href="https://wa.me/5548999999999?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Luz%20da%20Alma%20e%20gostaria%20de%20agendar." target="_blank" class="btn">Falar no WhatsApp</a>
+        <a href="https://instagram.com/seuinstagram" target="_blank" class="btn btn-outline">Acompanhar no Instagram</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>Luz da Alma</strong> — Juliana Perez</p>
+    <p>Lagoa da Conceição, Florianópolis (SC) • Online e presencial sob agendamento prévio</p>
+    <p class="disclaimer">Aviso ético: Os acompanhamentos de terapia integrativa, mentoria e massoterapia oferecidos pelo Luz da Alma não substituem psicoterapia clínica, diagnóstico médico ou tratamento psiquiátrico.</p>
+  </footer>
+
+</body>
+</html>
