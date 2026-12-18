@@ -1,16 +1,159 @@
-<!-- SOBRE MIM -->
-    <section id="sobre" class="alt">
-      <div class="container">
-        <span class="section-label">Sobre mim</span>
-        <h2 class="section-title">“O corpo fala aquilo que a alma silencia. Cuidar de si é um ato de presença e respeito à própria história.”</h2>
-        <p class="section-intro">
-          O <strong>Luz da Alma</strong> nasceu do desejo de oferecer um espaço seguro, sereno e livre de julgamentos, onde você possa desacelerar do ritmo acelerado do dia a dia e reencontrar seu próprio eixo.
-        </p>
-        <p class="section-intro">
-          Conduzido por mim e por minha equipe, o trabalho une técnicas de massoterapia clínica e relaxante às práticas de regulação emocional e harmonização energética — compreendendo que tensões físicas e emoções não elaboradas caminham juntas.
-        </p>
-        <p class="section-intro" style="margin-bottom:0;">
-          Cada atendimento é único e personalizado de acordo com o momento de vida de quem chega: seja para aliviar dores no corpo, lidar com a ansiedade ou construir clareza emocional através de processos contínuos de mentoria.
-        </p>
-      </div>
-    </section>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luz da Alma — Consciência, Regulação e Autonomia</title>
+  <meta name="description" content="Luz da Alma por Juliana Perez. Terapia integrativa, mentoria, massoterapia e biblioteca em Lagoa da Conceição, Florianópolis (SC), e online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF6F1;
+      --bg-alt: #F3ECE3;
+      --card: #FFFFFF;
+      --text: #3E332C;
+      --text-soft: #6E5F55;
+      --brown: #8B6F5C;
+      --brown-dark: #5F4A3C;
+      --pastel: #E8DDD0;
+      --accent: #C7B29E;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(62, 51, 44, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      color: var(--brown-dark);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 241, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--pastel);
+    }
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo {
+      font-size: 1.7rem;
+      letter-spacing: 0.04em;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+    nav a:hover { color: var(--brown-dark); }
+
+    /* LAYOUT */
+    section {
+      padding: 80px 24px;
+    }
+    section.alt {
+      background-color: var(--bg-alt);
+    }
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+    .section-label {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.72rem;
+      color: var(--brown);
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .section-title {
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+    .section-intro {
+      max-width: 720px;
+      color: var(--text-soft);
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 100px 24px 84px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      max-width: 780px;
+      margin: 12px auto 20px;
+      line-height: 1.12;
+    }
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 32px;
+      color: var(--text-soft);
+      font-size: 1.05rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--brown-dark);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn:hover {
+      background: var(--brown);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--brown-dark);
+      border: 1px solid var(--brown);
+      margin-left: 10px;
+    }
+    .btn-outline:hover {
+      background: var(--pastel);
+      color: var(--brown-dark);
+    }
+
+    /* GRIDS & CARDS */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .grid-2 {
